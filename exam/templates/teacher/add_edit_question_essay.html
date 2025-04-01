@@ -1,0 +1,64 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %} {{ title }} {% endblock %}
+{% block body %}
+{% include 'teacher/exam_nav.html' %}
+<div class="card col-10  align-self-center mx-auto mt-5">
+  <div class="card-body">
+    <div class="card-title">
+        <h3>{{ title }}</h3>
+
+    </div>
+
+        {% if message %}
+            <div class="text-danger">{{ message }}</div>
+        {% endif %}
+        <form action="" method="post">
+            {% csrf_token %}
+            <div class="row g-3 align-items-center mb-2 ms-0">
+                <div class="input-group ps-0">
+                     <label class="input-group-text w-25 text-wrap" for="id_content">Question Content</label>
+                     {{ essay_question_form.content }}
+                </div>
+                <div class="input-group ps-0 ">
+                     <label class="input-group-text w-25 text-wrap" for="id_ideal_essay_answer">Ideal Answer</label>
+                     {{ essay_question_form.ideal_essay_answer }}
+                </div>
+                <div class="input-group ps-0 col-md">
+                     <label class="input-group-text w-25 text-wrap" for="id_essay_answer_length">Max Answer Length (optional)</label>
+                     {{ essay_question_form.essay_answer_length }}
+                    <span class="input-group-text">Characters</span>
+                </div>
+                <div class="input-group ps-0 col-md">
+                     <label class="input-group-text w-25 text-wrap" for="id_weight">Weight</label>
+                     {{ essay_question_form.weight }}
+                     <span class="input-group-text">Marks</span>
+                </div>
+                <div class="form-check form-switch">
+                    <label class="form-check-label" for="id_include_in_exam">Include in Exam</label>
+                    {{ essay_question_form.include_in_exam }}
+                </div>
+
+
+            </div>
+            <button class="btn btn-outline-primary me-2" type="submit" value="register"><i class="fa-solid  fa-save"></i> Save</button>
+            <a href="{% url 'exam:teacher_exam_questions' exam_id=exam.id%}" class="btn btn-outline-danger "><i class="fa-solid  fa-times"></i> Cancel</a>
+        </form>
+
+
+
+
+  </div>
+</div>
+
+
+
+
+{% endblock %}
+{% block js %}
+    <script> document.addEventListener('DOMContentLoaded', function (){
+        activate_nav_link('nav_home');
+    });
+
+    </script>
+{% endblock %}

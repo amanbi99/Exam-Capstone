@@ -1,0 +1,80 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block body %}
+    {% include 'teacher/exam_nav.html' %}
+    <div class="card mt-xxl-3">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5>{{ exam.title }} Questions</h5>
+        </div>
+
+
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table caption-top table-striped table-hover">
+              <caption>
+                  <h5>{{ exam.number_of_questions }} Eligible Questions</h5>
+                  <a class="btn btn-link" href="{% url 'exam:teacher_exam_add_mc_q' exam_id=exam.id %}">
+                      <i class="fa-solid fa-plus text-success"></i> Add M.C Question
+                  </a>
+                  <a class="btn btn-link" href="{% url 'exam:teacher_exam_add_essay_q' exam_id=exam.id %}">
+                      <i class="fa-solid fa-plus text-success"></i> Add Essay Question
+                  </a>
+              </caption>
+              <thead>
+
+                <tr>
+                  <th scope="col">No</th>
+                  <th scope="col">Content</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Weight</th>
+                  <th scope="col">Options</th>
+                  <th scope="col">Eligible</th>
+                </tr>
+
+              </thead>
+              <tbody class="table-group-divider">
+                {% for question in page.object_list %}
+                    <tr role="button" onclick="location.href='{% if question.type == 'essay' %} {% url 'exam:teacher_exam_edit_essay_q' exam_id=exam.id question_id=question.id%} {% else %}{% url 'exam:teacher_exam_edit_mc_q' exam_id=exam.id question_id=question.id%} {% endif %}';">
+                      <th scope="row">{{ question.row_number }}</th>
+                      <td>{{ question.content }}</td>
+                      <td>{{ question.type }}</td>
+                      <td>{{ question.weight }}</td>
+                      <td>{% if question.type == 'essay' %}N/A {% else %}{{ question.options.count }}{% endif %}</td>
+                      <td>{% if question.eligible %}<i class="fa-solid fa-check-circle text-success"></i>{% else %}<i class="fa-solid fa-times-circle text-danger"></i>{% endif %}</td>
+                    </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            </div>
+
+              <nav aria-label="pagination">
+                  <ul class="pagination pagination-sm justify-content-end m-xxl-1">
+                    <li class="page-item {% if not page.has_previous %}disabled{% endif %}">
+                      <a class="page-link" href="{% url 'exam:teacher_exam_questions' exam_id=exam.id %}{% if not page.has_previous %}" tabindex="-1" aria-disabled="true {% else %}?page={{ page.previous_page_number}}  {% endif %}">Previous</a>
+                    </li>
+
+                    {% for i in page_range %}
+                        <li class="page-item {% if i == page.number %}active" aria-current="page {% endif %}">
+                            <a class="page-link" href="{% url 'exam:teacher_exam_questions' exam_id=exam.id %}?page={{ i }}">{{ i }}</a>
+                        </li>
+                    {% endfor %}
+
+                    <li class="page-item {% if not page.has_next %}disabled{% endif %}">
+                      <a class="page-link" href="{% url 'exam:teacher_exam_questions' exam_id=exam.id %}{% if not page.has_next %}" tabindex="-1" aria-disabled="true {% else %}?page={{ page.next_page_number}}  {% endif %}">Next</a>
+                    </li>
+                  </ul>
+              </nav>
+
+          </div>
+    </div>
+
+{% endblock %}
+{% block js %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function (){
+        activate_nav_link('nav_home');
+        activate_nav_link('sub_nav_questions');
+    });
+    </script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block body %}
+{% include 'teacher/exam_nav.html' %}
+    <div id="exam_sidebar" class="sidebar bg-body-tertiary">
+  <a href="javascript:void(0)" class="closebtn" onclick="sideToggle()">×</a>
+  <div class="d-flex flex-wrap justify-content-evenly">
+      <button onclick="location.href='{% url 'exam:teacher_exam_essay_sheets'  exam_id=exam.id%}';" type="button" class="btn btn-primary m-2 position-relative">
+      <i class="fa-solid fa-cogs"></i> Go to Essay list
+     </button>
+      <button onclick="load_question(-1);" type="button" class="btn btn-primary m-2 position-relative">
+      <i class="fa-solid fa-cogs"></i> Question info
+     </button>
+
+  </div>
+  <h5 style="text-align: center;"><i class="fa-solid fa-arrow-down"></i> Student ids <i class="fa-solid fa-arrow-down"></i> </h5>
+  <div id="side_q_nav" class="d-flex flex-wrap mt-2">
+
+  </div>
+</div>
+
+<div id="main">
+  <button id="openbtn" class="btn openbtn bg-body-tertiary fw-bold" onclick="sideToggle()">></button>
+  <div class="d-flex flex-column" style="margin-left: 40px; min-height: 85vh;">
+      <div id="exam_header" class="row bg-body-tertiary fw-light">
+          <div class="col-6 col-sm-6 col-md"><h5 >{{ exam.title }}</h5></div>
+          <div class="col-6 col-sm-6 col-md">Student: <span id="student_info"></span></div>
+
+
+      </div>
+
+      <div id="exam_body" class="row">
+        <h2 id="question_title">Essay question {{ question.weight }} Marks</h2>
+        <p id="question_content">{{ question.content }}</p>
+        <div id="question_answer">
+
+        </div>
+
+      </div>
+
+    <div id="exam_footer" class="row justify-content-between mt-auto p-2">
+          <button id="previous_btn" class="bottom-nav btn btn-primary col">Previous</button>
+          <button id="skip_btn" class="bottom-nav btn btn-primary col">Skip</button>
+          <button id="next_btn" class="bottom-nav btn btn-primary col">Next</button>
+
+      </div>
+  </div>
+</div>
+
+
+
+{% endblock %}
+{% block js %}
+    <script> document.addEventListener('DOMContentLoaded', function (){activate_nav_link('nav_home')});
+    const exit_url = `{% url 'exam:teacher_exam_essay_sheets' exam_id=exam.id%}`
+    </script>
+    <script src="{% static 'js/teacher/assess_essay.js' %}"></script>
+
+{% endblock %}

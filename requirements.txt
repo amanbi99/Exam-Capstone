@@ -1,0 +1,4 @@
+Django==5.1.4
+django_nested_admin==4.1.1
+django-preventconcurrentlogins==0.8.2
+whitenoise==6.9.0

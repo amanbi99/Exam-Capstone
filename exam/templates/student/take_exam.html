@@ -1,0 +1,62 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block body %}
+
+    <div id="exam_sidebar" class="sidebar bg-body-tertiary">
+  <a href="javascript:void(0)" class="closebtn" onclick="sideToggle()">×</a>
+  <div class="d-flex flex-wrap justify-content-evenly">
+
+      <button type="button" id="flag_btn" class="btn btn-primary m-2 position-relative">
+      <i class="fa-solid fa-flag"></i> Flag Current
+     </button>
+      <button onclick="load_question(-1);" type="button" class="btn btn-primary m-2 position-relative">
+      <i class="fa-solid fa-cogs"></i> Instructions
+     </button>
+
+  </div>
+  <div id="side_q_nav" class="d-flex flex-wrap mt-2">
+
+
+
+  </div>
+</div>
+
+<div id="main">
+  <button id="openbtn" class="btn openbtn bg-body-tertiary fw-bold" onclick="sideToggle()">></button>
+  <div class="d-flex flex-column" style="margin-left: 40px; min-height: 90vh;">
+      <div id="exam_header" class="row bg-body-tertiary fw-light">
+          <div class="col-6 col-sm-6 col-md"><h5 >{{ exam.title }}</h5></div>
+          <div class="col-6 col-sm-6 col-md">Total Mark: {{ exam.total_mark }}</div>
+          <div class="col-6 col-sm-6 col-md">Resume supported: {% if exam.allow_resume %} Yes {% else %} No {% endif %}</div>
+          <div class="ms-auto fw-light" >Allotted time: {{ exam.session_time }} Minutes</div>
+          <div class="col-6 col-sm-6 col-md">Deadline: {{ exam_day.dead_line }}</div>
+
+      </div>
+
+      <div id="exam_body" class="row">
+        <h2 id="question_title">Exam Instructions</h2>
+        <p id="question_content">{{ exam.instruction }}</p>
+        <div id="question_answer">
+
+        </div>
+
+      </div>
+
+    <div id="exam_footer" class="row justify-content-between mt-auto p-2">
+          <button id="previous_btn" class="bottom-nav btn btn-primary col">Previous</button>
+          <button id="skip_btn" class="bottom-nav btn btn-primary col">Skip</button>
+          <button id="next_btn" class="bottom-nav btn btn-primary col">Next</button>
+
+      </div>
+  </div>
+</div>
+
+
+
+{% endblock %}
+{% block js %}
+    <script> document.addEventListener('DOMContentLoaded', function (){activate_nav_link('nav_home')});</script>
+    <script src="{% static 'js/student/take_exam.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'layout.html' %}
+{% block title %} Register {% endblock %}
+{% block body %}
+<div class="card col-10 col-sm-7 col-md-5 col-lg-4 col-xxl-3 align-self-center mx-auto mt-5">
+  <div class="card-body">
+  <div class="form-check form-switch float-end">
+      <input class="form-check-input" type="checkbox" id="darkModeSwitch" >
+
+  </div>
+    <div class="card-title">
+        <h3>Student Registration</h3>
+
+    </div>
+
+        {% if message %}
+            <div class="text-danger">{{ message }}</div>
+        {% endif %}
+        <form action="{% url 'exam:register' %}" method="post">
+            {% csrf_token %}
+            <div class="row g-3 align-items-center mb-2 ms-0">
+                <div class="input-group ps-0">
+                     <label class="input-group-text" for="id_batch"><i class="fa-solid fa-mortar-board"></i></label>
+                     {{ student_form.batch }}
+                </div>
+                <div class="input-group ps-0">
+                    <label class="input-group-text" for="id_first_name"><i class="fa-solid  fa-address-card"></i></label>
+                    {{ student_form.first_name }}
+                </div>
+                <div class="input-group ps-0">
+                     <label class="input-group-text" for="id_last_name"><i class="fa-solid  fa-address-card"></i></label>
+                     {{ student_form.last_name }}
+                </div>
+                <div class="input-group ps-0">
+                    <label class="input-group-text" for="id_email"><i class="fa-solid fa-at"></i></label>
+                    {{ student_form.email }}
+                </div>
+                <div class="input-group ps-0">
+                     <label class="input-group-text" for="id_username"><i class="fa-solid fa-user"></i></label>
+                     {{ student_form.username }}
+                </div>
+                <div class="input-group ps-0">
+                    <label class="input-group-text" for="id_password1"><i class="fa-solid fa-key"></i></label>
+                    {{ student_form.password1 }}
+                </div>
+                <div class="input-group ps-0">
+                    <label class="input-group-text" for="id_password2"><i class="fa-solid fa-key"></i></label>
+                    {{ student_form.password2 }}
+                </div>
+
+            </div>
+            <button class="btn btn-outline-primary" type="submit" value="Register"><i class="fa-solid  fa-user-plus"></i> Register</button>
+        </form>
+
+        Already have an account? <a href="{% url 'exam:login' %}">Login here.</a>
+
+
+  </div>
+</div>
+
+
+
+
+{% endblock %}
+{% block js %}
+    <script> document.addEventListener('DOMContentLoaded', function (){activate_nav_link('nav_register')});</script>
+{% endblock %}

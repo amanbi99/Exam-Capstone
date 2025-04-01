@@ -1,0 +1,69 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block body %}
+
+
+    <div class="card mt-xxl-3">
+      <h5 class="card-header"> You have {{ page.paginator.count }} Exams so far.</h5>
+      <div class="card-body">
+          {% for exam, exam_day in page.object_list %}
+          <div class="card m-xxl-1 mb-1" >
+              <div class="card-header d-flex">
+                  <h5 >{{ exam.title }}</h5>
+                  <div class="ms-auto fw-light" >Allotted time: {{ exam.session_time }} Minutes</div>
+                  <div class="ms-auto fw-light" >Published on: {{ exam.start_time }}</div>
+                  <div class="ms-auto fw-light" >Deadline: {% if exam_day %} {{ exam_day.dead_line }} {% else %} {{ exam.end_time }} {% endif %}</div>
+              </div>
+
+              <div class="card-body row">
+                <div class="col-sm-6 col-md-4">Set by: {{ exam.teacher.first_name }} {{ exam.teacher.last_name }}</div>
+                <div class="col-sm-6 col-md-4">Number of questions: {{ exam.number_of_questions }}</div>
+                <div class="col-sm-6 col-md-4">Total Mark: {{ exam.total_mark }}</div>
+                {% if exam_day %}
+                <div class="col-sm-6 col-md-4">Started on: {{ exam_day.created_at }}</div>
+                <div class="col-sm-6 col-md-4">Your Answers: {{ exam_day.number_of_answers }}</div>
+                <div class="col-sm-6 col-md-4">Submitted: {% if exam_day.submitted %} Yes {% else %} No {% endif %}</div>
+                <div class="col-sm-6 col-md-4">Score: {% if exam.show_score_immediately %}{{ exam_day.total_score }} {% else %} T.B.A {% endif %}</div>
+                <div class="col-sm-6 col-md-4">Passed: {% if exam.show_score_immediately %} {% if exam_day.has_passed %} Yes {% else %} No {% endif %}{% else %} T.B.A {% endif %}</div>
+                {% else %}
+                    <div class="col-sm-6 col-md-4">Exam Status: Not Taken!</div>
+                {% endif %}
+                {% if exam.can_review %}
+                    <div class="col">
+                        <form class="float-end" method="post" action="{% url 'exam:student_review_exam' exam_id=exam.id %}">
+                            {% csrf_token %}
+                            <button type="submit" value="submit" class="btn btn-primary">Review</button>
+                        </form>
+
+                    </div>
+                {% endif %}
+
+
+             </div>
+          </div>
+          {% endfor %}
+          <nav aria-label="pagination">
+              <ul class="pagination pagination-sm justify-content-end m-xxl-1">
+                <li class="page-item {% if not page.has_previous %}disabled{% endif %}">
+                  <a class="page-link" href="{% url 'exam:student_my_exams'  %}{% if not page.has_previous %}" tabindex="-1" aria-disabled="true {% else %}?page={{ page.previous_page_number}}  {% endif %}">Previous</a>
+                </li>
+
+                {% for i in page_range %}
+                    <li class="page-item {% if i == page.number %}active" aria-current="page {% endif %}">
+                        <a class="page-link" href="{% url 'exam:student_my_exams' %}?page={{ i }}">{{ i }}</a>
+                    </li>
+                {% endfor %}
+
+                <li class="page-item {% if not page.has_next %}disabled{% endif %}">
+                  <a class="page-link" href="{% url 'exam:student_my_exams' %}{% if not page.has_next %}" tabindex="-1" aria-disabled="true {% else %}?page={{ page.next_page_number}}  {% endif %}">Next</a>
+                </li>
+              </ul>
+          </nav>
+      </div>
+    </div>
+
+{% endblock %}
+{% block js %}
+    <script> document.addEventListener('DOMContentLoaded', function (){activate_nav_link('nav_my_exams')});</script>
+{% endblock %}

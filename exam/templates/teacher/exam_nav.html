@@ -1,0 +1,20 @@
+<ul class="nav nav-tabs ">
+  <li class="nav-item">
+    <a class="nav-link px-2 px-sm-3" aria-current="page" id="sub_nav_exam" href="{% url 'exam:teacher_exam' exam_id=exam.id %}">Exam</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link px-2 px-sm-3" aria-current="page" id="sub_nav_exam_takers" href="{% url 'exam:teacher_exam_takers' exam_id=exam.id %}">Exam Takers</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link px-2 px-sm-3" aria-current="page" id="sub_nav_questions" href="{% url 'exam:teacher_exam_questions' exam_id=exam.id %}">Questions</a>
+  </li>
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle px-2 px-sm-3" id="sub_nav_answers" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Answers</a>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" id="sub_nav_answer_sheets" href="{% url 'exam:teacher_exam_answer_sheets' exam_id=exam.id%}">Answer sheets</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item" id="sub_nav_assess_essays" href="{% url 'exam:teacher_exam_essay_sheets' exam_id=exam.id%}">Assess Essays</a></li>
+    </ul>
+  </li>
+
+</ul>

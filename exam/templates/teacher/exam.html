@@ -1,0 +1,55 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block body %}
+{% include 'teacher/exam_nav.html' %}
+    <div class="card mt-xxl-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5>{{ exam.title }} Details</h5>
+        <div>
+            <a class="btn btn-primary" href="{% url 'exam:teacher_edit_exam' exam_id=exam.id %}">Edit</a>
+            <a class="btn btn-primary ms-1" href="{% url 'exam:teacher_delete_exam' exam_id=exam.id %}">Delete</a>
+
+        </div>
+
+    </div>
+
+
+      <div class="card-body">
+        <p>Title: {{ exam.title }}</p>
+        <p>Instruction: {{ exam.instruction }}</p>
+        <p>Allotted time: {{ exam.session_time }} Minutes</p>
+        <p>Start Time: {{ exam.start_time }}</p>
+        <p>End time: {{ exam.end_time }}</p>
+        <p>Number of students: {{ exam.students.count }}</p>
+        <p>Number of questions: {{ exam.number_of_questions }}</p>
+        <p>Total Mark: {{ exam.total_mark }}</p>
+        <p>Passing Mark: {{ exam.get_passing_mark }}</p>
+        <p>Show Score: {% if show_score_immediately %} Yes {% else %} No {% endif %}</p>
+        <p>Allow Review: {% if exam.allow_review %} Yes {% else %} No {% endif %}</p>
+        <p>Resume supported: {% if exam.allow_resume %} Yes {% else %} No {% endif %}</p>
+        <p>Active: {% if exam.active %} Yes {% else %} No {% endif %}</p>
+        <div class="row">
+            {% if message %}
+            <div class="text-danger">{{ message }}</div>
+            {% endif %}
+            <form class="float-end" method="post" action="{% url 'exam:teacher_edit_exam' exam_id=exam.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="_method" value="PATCH" />
+                    <button type="submit" value="submit" class="btn btn{% if exam.active %}-outline{% endif %}-primary">{% if exam.active %} Deactivate {% else %} Activate {% endif %}</button>
+            </form>
+        </div>
+
+
+      </div>
+    </div>
+
+{% endblock %}
+{% block js %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function (){
+        activate_nav_link('nav_home');
+        activate_nav_link('sub_nav_exam');
+    });
+    </script>
+{% endblock %}

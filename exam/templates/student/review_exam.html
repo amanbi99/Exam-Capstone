@@ -1,0 +1,63 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block body %}
+
+    <div id="exam_sidebar" class="sidebar bg-body-tertiary">
+  <a href="javascript:void(0)" class="closebtn" onclick="sideToggle()">×</a>
+  <div class="d-flex flex-wrap justify-content-evenly">
+
+
+      <button onclick="load_question(-1);" type="button" class="btn btn-primary m-2 position-relative">
+      <i class="fa-solid fa-cogs"></i> Instructions
+     </button>
+
+  </div>
+  <div id="side_q_nav" class="d-flex flex-wrap mt-2">
+
+
+
+  </div>
+</div>
+
+<div id="main">
+  <button id="openbtn" class="btn openbtn bg-body-tertiary fw-bold" onclick="sideToggle()"><i class="fa-solid  fa-chevron-right"></i></button>
+  <div class="d-flex flex-column" style="margin-left: 40px; min-height: 88vh;">
+      <div id="exam_header" class="row bg-body-tertiary fw-light">
+          <div class="col-6 col-md"><h5 >{{ exam.title }}</h5></div>
+          <div class="col-6 col-md">Exam Taken: {% if exam_day %} Yes {% else %} No {% endif %}</div>
+          <div class="col-6 col-md">Question: {{ exam.number_of_questions }}</div>
+          <div class="col-6 col-md">Answers Given: {% if exam_day %} {{ exam_day.number_of_answers }} {% else %} N/A {% endif %}</div>
+          <div class="col-6 col-md">Total Mark: {{ exam.total_mark }}</div>
+          <div class="col-6 col-md">Score: {% if exam_day %} {{ exam_day.total_score }} {% else %} N/A {% endif %}</div>
+          <div class="col-6 col-md">Passed: {% if exam_day %} {% if exam_day.has_passed %} Yes {% else %} No {% endif %} {% else %} N/A {% endif %}</div>
+          <div class="col-6 col-md">Submitted: {% if exam_day %} {% if exam_day.submitted %} Yes {% else %} No {% endif %} {% else %} N/A {% endif %}</div>
+
+      </div>
+
+      <div id="exam_body" class="row">
+        <h2 id="question_title">Exam Instructions</h2>
+        <p id="question_content">{{ exam.instruction }}</p>
+        <div id="question_answer">
+
+        </div>
+
+      </div>
+
+    <div id="exam_footer" class="row justify-content-between mt-auto p-2">
+          <button id="previous_btn" class="bottom-nav btn btn-primary col">Previous</button>
+
+          <button id="next_btn" class="bottom-nav btn btn-primary col">Next</button>
+
+      </div>
+  </div>
+</div>
+
+
+
+{% endblock %}
+{% block js %}
+    <script> document.addEventListener('DOMContentLoaded', function (){activate_nav_link('nav_my_exams')});</script>
+    <script src="{% static 'js/student/review_exam.js' %}"></script>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block body %}
+{% include 'teacher/exam_nav.html' %}
+    <div class="card mt-xxl-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5>{{ exam.title }} Delete</h5>
+    </div>
+
+
+      <div class="card-body">
+        <p>Title: {{ exam.title }}</p>
+        <p class="text-danger">All data associated with this exam will be lost. Are you sure you want to delete?</p>
+        <div class="row">
+            <form method="post" action="">
+                    {% csrf_token %}
+
+                    <button type="submit" value="submit" class="btn btn-danger">Delete</button>
+                    <a href="{% url 'exam:teacher_exam' exam_id=exam.id%}" class="btn btn-outline-primary "><i class="fa-solid  fa-times"></i> Cancel</a>
+            </form>
+        </div>
+
+
+      </div>
+    </div>
+
+{% endblock %}
+{% block js %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function (){
+        activate_nav_link('nav_home');
+        activate_nav_link('sub_nav_exam');
+    });
+    </script>
+{% endblock %}

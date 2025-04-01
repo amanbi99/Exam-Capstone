@@ -1,0 +1,62 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block body %}
+    <div class="card mt-xxl-3">
+      <h5 class="card-header">Students List</h5>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table caption-top table-striped table-hover">
+          <caption><a href="{% url 'exam:teacher_students_register' %}"> <button type="button" class="btn btn-link"><i class="fa-solid fa-plus text-success"></i> Register A Student</button></a></caption>
+          <thead>
+
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Username</th>
+              <th scope="col">Department</th>
+              <th scope="col">Batch</th>
+              <th scope="col">Self Registered</th>
+            </tr>
+
+          </thead>
+          <tbody class="table-group-divider">
+            {% for student in page.object_list %}
+                <tr>
+                  <th scope="row">{{ student.id }}</th>
+                  <td>{{ student.first_name }} {{ student.last_name }}</td>
+                  <td>{{ student.username }}</td>
+                  <td>{{ student.batch.department }}</td>
+                  <td>{{ student.batch }}</td>
+                  <td>{% if student.self_registered %}<i class="fa-solid fa-check-circle text-success"></i>{% else %}<i class="fa-solid fa-times-circle text-danger"></i>{% endif %}</td>
+                </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        </div>
+
+          <nav aria-label="pagination">
+              <ul class="pagination pagination-sm justify-content-end m-xxl-1">
+                <li class="page-item {% if not page.has_previous %}disabled{% endif %}">
+                  <a class="page-link" href="{% url 'exam:teacher_students'  %}{% if not page.has_previous %}" tabindex="-1" aria-disabled="true {% else %}?page={{ page.previous_page_number}}  {% endif %}">Previous</a>
+                </li>
+
+                {% for i in page_range %}
+                    <li class="page-item {% if i == page.number %}active" aria-current="page {% endif %}">
+                        <a class="page-link" href="{% url 'exam:teacher_students' %}?page={{ i }}">{{ i }}</a>
+                    </li>
+                {% endfor %}
+
+                <li class="page-item {% if not page.has_next %}disabled{% endif %}">
+                  <a class="page-link" href="{% url 'exam:teacher_students' %}{% if not page.has_next %}" tabindex="-1" aria-disabled="true {% else %}?page={{ page.next_page_number}}  {% endif %}">Next</a>
+                </li>
+              </ul>
+          </nav>
+
+      </div>
+    </div>
+
+{% endblock %}
+{% block js %}
+    <script> document.addEventListener('DOMContentLoaded', function (){activate_nav_link('nav_teacher_students')});</script>
+{% endblock %}

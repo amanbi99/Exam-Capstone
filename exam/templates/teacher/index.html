@@ -1,0 +1,62 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block body %}
+
+
+    <div class="card mt-xxl-3">
+      <h5 class="card-header">{{ page.paginator.count }} Exams</h5>
+      <div class="card-body">
+          <a href="{% url 'exam:teacher_add_exam' %}"> <button type="button" class="btn btn-link"><i class="fa-solid fa-plus text-success"></i> New Exam</button></a>
+          {% for exam in page.object_list %}
+          <div class="card mx-xxl-1 mb-2" >
+              <div class="card-header d-flex">
+                  <h5>{{ exam.title }}</h5>
+                  <div class="ms-auto fw-light" >Allotted time: {{ exam.session_time }} Minutes</div>
+                  <div class="ms-auto fw-light" >Start Time: {{ exam.start_time }} </div>
+                  <div class="ms-auto fw-light" >Deadline: {{ exam.end_time }} </div>
+              </div>
+
+              <div class="card-body row">
+                <div class="col-sm-6 col-md-4">Set by: {{ exam.teacher.first_name }} {{ exam.teacher.last_name }}</div>
+                <div class="col-sm-6 col-md-4">Number of students: {{ exam.students.count }}</div>
+                <div class="col-sm-6 col-md-4">Number of questions: {{ exam.number_of_questions }}</div>
+                <div class="col-sm-6 col-md-4">Total Mark: {{ exam.total_mark }}</div>
+                <div class="col-sm-6 col-md-4">Passing Mark: {{ exam.get_passing_mark }}</div>
+                <div class="col-sm-6 col-md-4">Show Score: {% if show_score_immediately %} Yes {% else %} No {% endif %}</div>
+                <div class="col-sm-6 col-md-4">Allow Review: {% if exam.allow_review %} Yes {% else %} No {% endif %}</div>
+                <div class="col-sm-6 col-md-4">Resume supported: {% if exam.allow_resume %} Yes {% else %} No {% endif %}</div>
+                <div class="col-sm-6 col-md-4">Active: {% if exam.active %} Yes {% else %} No {% endif %}</div>
+                <div class="col">
+                    <a class="btn btn-primary float-end" href="{% url 'exam:teacher_exam' exam_id=exam.id%}">Show</a>
+
+                </div>
+
+
+             </div>
+          </div>
+          {% endfor %}
+          <nav aria-label="pagination">
+              <ul class="pagination pagination-sm justify-content-end m-xxl-1">
+                <li class="page-item {% if not page.has_previous %}disabled{% endif %}">
+                  <a class="page-link" href="{% url 'exam:teacher_index'  %}{% if not page.has_previous %}" tabindex="-1" aria-disabled="true {% else %}?page={{ page.previous_page_number}}  {% endif %}">Previous</a>
+                </li>
+
+                {% for i in page_range %}
+                    <li class="page-item {% if i == page.number %}active" aria-current="page {% endif %}">
+                        <a class="page-link" href="{% url 'exam:teacher_index' %}?page={{ i }}">{{ i }}</a>
+                    </li>
+                {% endfor %}
+
+                <li class="page-item {% if not page.has_next %}disabled{% endif %}">
+                  <a class="page-link" href="{% url 'exam:teacher_index' %}{% if not page.has_next %}" tabindex="-1" aria-disabled="true {% else %}?page={{ page.next_page_number}}  {% endif %}">Next</a>
+                </li>
+              </ul>
+          </nav>
+      </div>
+    </div>
+
+{% endblock %}
+{% block js %}
+    <script> document.addEventListener('DOMContentLoaded', function (){activate_nav_link('nav_home')});</script>
+{% endblock %}

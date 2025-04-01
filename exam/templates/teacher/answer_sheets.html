@@ -1,0 +1,73 @@
+{% extends 'layout.html' %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block body %}
+    {% include 'teacher/exam_nav.html' %}
+    <div class="card mt-xxl-3">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h5>{{ exam.title }} Answer sheets</h5>
+        </div>
+
+
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table caption-top table-striped table-hover">
+              <caption>
+                  <h5>{{ page.paginator.count }} Answer Sheets available</h5>
+              </caption>
+              <thead>
+
+                <tr>
+                  <th scope="col">Student</th>
+                  <th scope="col">Answers</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">Submitted</th>
+                  <th scope="col">Passed</th>
+                </tr>
+
+              </thead>
+              <tbody class="table-group-divider">
+                {% for exam_day in page.object_list %}
+                    <tr role="button" onclick="location.href='{% url 'exam:teacher_exam_answers'  exam_id=exam.id exam_day_id=exam_day.id%}';">
+                      <th scope="row">{{ exam_day.student }}</th>
+                      <td>{{ exam_day.number_of_answers }}</td>
+                      <td>{{ exam_day.total_score }}</td>
+                      <td>{% if exam_day.submitted %}<i class="fa-solid fa-check-circle text-success"></i>{% else %}<i class="fa-solid fa-times-circle text-danger"></i>{% endif %}</td>
+                      <td>{% if exam_day.has_passed %}<i class="fa-solid fa-check-circle text-success"></i>{% else %}<i class="fa-solid fa-times-circle text-danger"></i>{% endif %}</td>
+                    </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            </div>
+
+              <nav aria-label="pagination">
+                  <ul class="pagination pagination-sm justify-content-end m-xxl-1">
+                    <li class="page-item {% if not page.has_previous %}disabled{% endif %}">
+                      <a class="page-link" href="{% url 'exam:teacher_exam_answer_sheets' exam_id=exam.id %}{% if not page.has_previous %}" tabindex="-1" aria-disabled="true {% else %}?page={{ page.previous_page_number}}  {% endif %}">Previous</a>
+                    </li>
+
+                    {% for i in page_range %}
+                        <li class="page-item {% if i == page.number %}active" aria-current="page {% endif %}">
+                            <a class="page-link" href="{% url 'exam:teacher_exam_answer_sheets' exam_id=exam.id %}?page={{ i }}">{{ i }}</a>
+                        </li>
+                    {% endfor %}
+
+                    <li class="page-item {% if not page.has_next %}disabled{% endif %}">
+                      <a class="page-link" href="{% url 'exam:teacher_exam_answer_sheets' exam_id=exam.id %}{% if not page.has_next %}" tabindex="-1" aria-disabled="true {% else %}?page={{ page.next_page_number}}  {% endif %}">Next</a>
+                    </li>
+                  </ul>
+              </nav>
+
+          </div>
+    </div>
+
+{% endblock %}
+{% block js %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function (){
+        activate_nav_link('nav_home');
+        activate_nav_link('sub_nav_answers');
+        activate_nav_link('sub_nav_answer_sheets');
+    });
+    </script>
+{% endblock %}
