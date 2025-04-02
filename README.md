@@ -53,3 +53,4 @@ This project uses Django for back end and a moderate amount of javascript for th
 
 -	Concurrent logins for a user are not allowed
 -	when taking or reviewing exams, shuffled question ids maintained in a javascript array. I chose this as it could be costly to query for all questions, shuffling them then use pagination for every request.
+-   time zone is configured to 'Africa/Addis_Ababa'
